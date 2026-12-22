@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HostelImage } from "@/components/ui/HostelImage";
+import { findVisibleSectionElement } from "@/components/providers/SmoothScrollProvider";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { HOSTEL_IMAGES } from "@/lib/images";
 
@@ -330,7 +331,7 @@ export function Scrollytelling() {
               type="button"
               onClick={() => {
                 setActiveChapter(idx);
-                const el = document.getElementById(`mobile-${chapter.id}`);
+                const el = findVisibleSectionElement(`mobile-${chapter.id}`);
                 if (el) {
                   const y = el.getBoundingClientRect().top + window.scrollY - 120;
                   window.scrollTo({ top: Math.max(0, y), behavior: reducedMotion ? "auto" : "smooth" });

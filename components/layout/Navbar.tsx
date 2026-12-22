@@ -2,7 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { CalendarHeart, Menu, MessageCircle, X } from "lucide-react";
-import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import {
+  findVisibleSectionElement,
+  getSectionDocumentTop,
+  useSmoothScroll,
+} from "@/components/providers/SmoothScrollProvider";
 
 interface NavbarProps {
   whatsappUrl: string | null;
@@ -31,9 +35,9 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
       const probeY = y + 140;
       let current = "home";
       for (const item of NAV_LINKS) {
-        const el = document.getElementById(item.id);
+        const el = findVisibleSectionElement(item.id);
         if (!el) continue;
-        const top = el.getBoundingClientRect().top + y;
+        const top = getSectionDocumentTop(el);
         if (probeY >= top) {
           current = item.id;
         }

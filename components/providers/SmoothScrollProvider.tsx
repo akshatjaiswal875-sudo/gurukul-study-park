@@ -31,6 +31,38 @@ export function useSmoothScroll() {
 
 const ZERO_OFFSET_TARGETS = new Set(["home", "our-life"]);
 
+export function findVisibleSectionElement(id: string): HTMLElement | null {
+  if (typeof document === "undefined") return null;
+  const cleanId = id.replace(/^#/, "");
+  if (!cleanId) return null;
+
+  const escaped =
+    typeof CSS !== "undefined" && typeof CSS.escape === "function"
+      ? CSS.escape(cleanId)
+      : cleanId.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+
+  const matches = Array.from(
+    document.querySelectorAll<HTMLElement>(`[id="${escaped}"]`)
+  );
+  if (matches.length === 0) return null;
+
+  // Next.js Suspense / Activity pre-rendering can leave a [hidden] subtree ahead of the live DOM.
+  const visibleMatches = matches.filter((el) => !el.closest("[hidden]"));
+  const candidates = visibleMatches.length > 0 ? visibleMatches : matches;
+
+  const laidOut = candidates.find((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.height > 0 || rect.width > 0 || el.id === "home";
+  });
+
+  return laidOut ?? candidates[candidates.length - 1] ?? null;
+}
+
+export function getSectionDocumentTop(element: HTMLElement): number {
+  const anchor = element.closest<HTMLElement>(".pin-spacer") ?? element;
+  return anchor.getBoundingClientRect().top + window.scrollY;
+}
+
 export function SmoothScrollProvider({
   children,
 }: {
@@ -74,13 +106,17 @@ export function SmoothScrollProvider({
 
     let lastWidth = window.innerWidth;
     const handleResize = () => {
+      instance.resize();
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth;
-        instance.resize();
         ScrollTrigger.refresh();
       }
     };
+    const handleScrollTriggerRefresh = () => {
+      instance.resize();
+    };
     window.addEventListener("resize", handleResize);
+    ScrollTrigger.addEventListener("refresh", handleScrollTriggerRefresh);
 
     const refreshTimer = window.setTimeout(() => {
       instance.resize();
@@ -90,6 +126,7 @@ export function SmoothScrollProvider({
     return () => {
       window.clearTimeout(refreshTimer);
       window.removeEventListener("resize", handleResize);
+      ScrollTrigger.removeEventListener("refresh", handleScrollTriggerRefresh);
       mediaQuery.removeEventListener("change", updatePreference);
       gsap.ticker.remove(tickerCallback);
       instance.destroy();
@@ -104,8 +141,16 @@ export function SmoothScrollProvider({
       const offset = cleanId && ZERO_OFFSET_TARGETS.has(cleanId) ? 0 : -76;
 
       if (cleanId === "home") {
-        if (lenisRef.current && !reducedMotion) {
-          lenisRef.current.scrollTo(0, { duration: 0.85, force: true });
+        const lenis = lenisRef.current;
+        if (lenis && !reducedMotion) {
+          const startY = window.scrollY;
+          lenis.resize();
+          lenis.scrollTo(0, { duration: 0.85, force: true });
+          window.setTimeout(() => {
+            if (window.scrollY > 24 && Math.abs(window.scrollY - startY) < 2) {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }, 90);
         } else {
           window.scrollTo({
             top: 0,
@@ -116,30 +161,46 @@ export function SmoothScrollProvider({
       }
 
       const element = cleanId
-        ? document.getElementById(cleanId)
+        ? findVisibleSectionElement(cleanId)
         : (target as HTMLElement);
 
       if (!element) return;
 
-      const rawTop = element.getBoundingClientRect().top + window.scrollY + offset;
+      const rawTop = getSectionDocumentTop(element) + offset;
       const maxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight
       );
       const targetY = Math.min(Math.max(0, rawTop), maxScroll);
 
-      if (lenisRef.current && !reducedMotion) {
-        lenisRef.current.scrollTo(targetY, {
-          offset: 0,
-          duration: 0.85,
-          force: true,
-        });
-      } else {
-        window.scrollTo({
-          top: targetY,
-          behavior: reducedMotion ? "auto" : "smooth",
-        });
+      const lenis = lenisRef.current;
+      if (lenis && !reducedMotion) {
+        lenis.resize();
+        if (lenis.limit > 0) {
+          const startY = window.scrollY;
+          lenis.scrollTo(targetY, {
+            offset: 0,
+            duration: 0.85,
+            force: true,
+          });
+          // Ensure navigation still completes cleanly if Lenis RAF/ticker is paused.
+          window.setTimeout(() => {
+            if (
+              Math.abs(window.scrollY - startY) < 2 &&
+              Math.abs(targetY - startY) > 12 &&
+              !lenis.isScrolling
+            ) {
+              window.scrollTo({ top: targetY, behavior: "smooth" });
+            }
+          }, 90);
+          return;
+        }
       }
+
+      window.scrollTo({
+        top: targetY,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
     },
     [reducedMotion]
   );
