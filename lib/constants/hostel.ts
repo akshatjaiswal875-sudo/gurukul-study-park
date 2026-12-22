@@ -186,14 +186,46 @@ export const DEFAULT_WEBSITE_CONTENT = [
 ] as const;
 
 export const GALLERY_CATEGORIES = [
+  "Gurukul Family",
+  "School & Projects",
+  "Celebrations & Lounge",
+  "Hostel Trips",
+  "Campus & Dining",
   "Our Building",
   "Living Spaces",
   "Study Area",
   "Dining & Food",
   "Outdoor Grounds",
   "Sports & Activities",
-  "Hostel Trips",
   "Happy Moments",
+] as const;
+
+export const GALLERY_FOLDERS = [
+  {
+    id: "Gurukul Family",
+    label: "Gurukul Family",
+    subtitle: "Students, warden & hostel guardians together",
+  },
+  {
+    id: "School & Projects",
+    label: "School & Projects",
+    subtitle: "Science models, exhibitions & school pride",
+  },
+  {
+    id: "Celebrations & Lounge",
+    label: "Celebrations & Lounge",
+    subtitle: "Birthday parties, common lounge & videos",
+  },
+  {
+    id: "Hostel Trips",
+    label: "Hostel Trips",
+    subtitle: "Excursions, heritage tours, station cheers & videos",
+  },
+  {
+    id: "Campus & Dining",
+    label: "Campus & Dining",
+    subtitle: "Campus environment, study rooms, meals & sports",
+  },
 ] as const;
 
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];

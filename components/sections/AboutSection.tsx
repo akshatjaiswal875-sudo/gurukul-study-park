@@ -40,7 +40,7 @@ export function AboutSection({
   quote,
 }: AboutSectionProps) {
   return (
-    <section id="about" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <section id="about" className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Overlapping Photo Collage */}

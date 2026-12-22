@@ -13,6 +13,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface SmoothScrollContextValue {
   scrollTo: (target: string | HTMLElement) => void;
@@ -51,7 +52,7 @@ export function SmoothScrollProvider({
     }
 
     const instance = new Lenis({
-      duration: 1.05,
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
@@ -71,9 +72,13 @@ export function SmoothScrollProvider({
 
     lenisRef.current = instance;
 
+    let lastWidth = window.innerWidth;
     const handleResize = () => {
-      instance.resize();
-      ScrollTrigger.refresh();
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        instance.resize();
+        ScrollTrigger.refresh();
+      }
     };
     window.addEventListener("resize", handleResize);
 
@@ -96,11 +101,11 @@ export function SmoothScrollProvider({
     (target: string | HTMLElement) => {
       const cleanId =
         typeof target === "string" ? target.replace(/^#/, "") : null;
-      const offset = cleanId && ZERO_OFFSET_TARGETS.has(cleanId) ? 0 : -80;
+      const offset = cleanId && ZERO_OFFSET_TARGETS.has(cleanId) ? 0 : -76;
 
       if (cleanId === "home") {
         if (lenisRef.current && !reducedMotion) {
-          lenisRef.current.scrollTo(0, { duration: 0.9 });
+          lenisRef.current.scrollTo(0, { duration: 0.85, force: true });
         } else {
           window.scrollTo({
             top: 0,
@@ -116,13 +121,22 @@ export function SmoothScrollProvider({
 
       if (!element) return;
 
+      const rawTop = element.getBoundingClientRect().top + window.scrollY + offset;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const targetY = Math.min(Math.max(0, rawTop), maxScroll);
+
       if (lenisRef.current && !reducedMotion) {
-        lenisRef.current.scrollTo(element, { offset, duration: 1.0 });
+        lenisRef.current.scrollTo(targetY, {
+          offset: 0,
+          duration: 0.85,
+          force: true,
+        });
       } else {
-        const top =
-          element.getBoundingClientRect().top + window.scrollY + offset;
         window.scrollTo({
-          top: Math.max(0, top),
+          top: targetY,
           behavior: reducedMotion ? "auto" : "smooth",
         });
       }

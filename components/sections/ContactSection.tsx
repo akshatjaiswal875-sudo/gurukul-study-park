@@ -17,7 +17,7 @@ export function ContactSection({ whatsappUrl }: ContactSectionProps) {
   const mapsUrl = getGoogleMapsDirectionsUrl();
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-warm-texture py-20 sm:py-28">
+    <section id="contact" className="bg-warm-texture py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full bg-[#102A43]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#102A43]">

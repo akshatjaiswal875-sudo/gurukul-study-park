@@ -88,8 +88,8 @@ export function LearningSection() {
             </div>
             <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-xl sm:mt-10">
               <HostelImage
-                src={HOSTEL_IMAGES.storyLearn.src}
-                alt={HOSTEL_IMAGES.storyLearn.alt}
+                src={HOSTEL_IMAGES.schoolHindiModel.src}
+                alt={HOSTEL_IMAGES.schoolHindiModel.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 25vw"
                 className="object-cover object-top"

@@ -21,7 +21,7 @@ export function GalleryManagerClient() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [title, setTitle] = useState("");
-  const [imageUrl, setImageUrl] = useState("/images/hero/hero-campus.jpg");
+  const [imageUrl, setImageUrl] = useState("/images/real/family-caretakers-group.jpg");
   const [category, setCategory] = useState<string>(GALLERY_CATEGORIES[0]);
   const [altText, setAltText] = useState("");
   const [displayOrder, setDisplayOrder] = useState(13);
