@@ -307,13 +307,13 @@ export function Scrollytelling() {
         </div>
       )}
 
-      {/* Mobile & Reduced Motion Clean Editorial Chapters */}
+      {/* Mobile & Reduced Motion Interactive Chapter Experience */}
       <div
         className={`${
           reducedMotion ? "block" : "block lg:hidden"
-        } mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20`}
+        } mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20`}
       >
-        <div className="mb-10 max-w-2xl">
+        <div className="mb-6 max-w-2xl">
           <span className="inline-flex rounded-full bg-[#226B50] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#F5D98A]">
             Daily Life at Gurukul
           </span>
@@ -322,10 +322,36 @@ export function Scrollytelling() {
           </h2>
         </div>
 
-        <div className="space-y-8">
-          {CHAPTERS.map((chapter) => (
+        {/* Sticky Mobile Chapter Quick-Jump Bar */}
+        <div className="no-scrollbar sticky top-[60px] z-20 -mx-4 mb-6 flex gap-2 overflow-x-auto border-y border-white/10 bg-[#102A43]/95 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
+          {CHAPTERS.map((chapter, idx) => (
+            <button
+              key={chapter.id}
+              type="button"
+              onClick={() => {
+                setActiveChapter(idx);
+                const el = document.getElementById(`mobile-${chapter.id}`);
+                if (el) {
+                  const y = el.getBoundingClientRect().top + window.scrollY - 120;
+                  window.scrollTo({ top: Math.max(0, y), behavior: reducedMotion ? "auto" : "smooth" });
+                }
+              }}
+              className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                activeChapter === idx
+                  ? "bg-[#E69A52] text-[#102A43]"
+                  : "bg-white/10 text-white/85 hover:bg-white/20"
+              }`}
+            >
+              0{idx + 1} • {chapter.accentLabel.split(" & ")[0]}
+            </button>
+          ))}
+        </div>
+
+        <div className="space-y-6 sm:space-y-8">
+          {CHAPTERS.map((chapter, idx) => (
             <article
               key={chapter.id}
+              id={`mobile-${chapter.id}`}
               className="overflow-hidden rounded-3xl border border-white/15 bg-[#174C3C]/35 shadow-xl"
             >
               <div className="relative aspect-[16/10] w-full">
@@ -336,17 +362,20 @@ export function Scrollytelling() {
                   sizes="(max-width: 1024px) 100vw, 800px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/70 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-4 rounded-full bg-[#E69A52] px-3 py-1 text-xs font-bold text-[#102A43]">
-                  {chapter.chapterLabel}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-4 rounded-full bg-[#E69A52] px-3 py-1 text-[11px] font-bold text-[#102A43]">
+                  0{idx + 1} • {chapter.chapterLabel.split("•")[1]?.trim() || chapter.chapterLabel}
                 </span>
               </div>
 
-              <div className="p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-bold text-white">
+              <div className="p-5 sm:p-8">
+                <p className="text-xs font-semibold text-[#F5D98A]">
+                  {chapter.accentLabel}
+                </p>
+                <h3 className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
                   {chapter.heading}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#FFF9F0]/90">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#FFF9F0]/90 sm:mt-3 sm:text-base">
                   {chapter.story}
                 </p>
               </div>

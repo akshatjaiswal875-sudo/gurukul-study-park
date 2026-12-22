@@ -226,7 +226,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
           />
           <div
             id="mobile-navigation-drawer"
-            className="border-t border-[#102A43]/10 bg-[#FFF9F0] px-4 pb-6 pt-3 text-[#102A43] shadow-lg lg:hidden"
+            className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-[#102A43]/10 bg-[#FFF9F0] px-4 pb-6 pt-3 text-[#102A43] shadow-lg lg:hidden"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => {

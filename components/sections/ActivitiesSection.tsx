@@ -44,7 +44,7 @@ const ACTIVITY_CARDS = [
 
 export function ActivitiesSection() {
   return (
-    <section id="activities" className="bg-white py-20 sm:py-28">
+    <section id="activities" className="bg-white py-14 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

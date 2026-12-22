@@ -31,7 +31,7 @@ const FOOD_STORIES = [
 
 export function FoodSection() {
   return (
-    <section id="healthy-food" className="bg-white py-20 sm:py-28">
+    <section id="healthy-food" className="bg-white py-14 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full bg-[#E69A52]/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#102A43]">

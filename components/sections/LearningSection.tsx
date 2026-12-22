@@ -34,7 +34,7 @@ const LEARNING_PILLARS = [
 
 export function LearningSection() {
   return (
-    <section id="learning" className="bg-warm-texture py-20 sm:py-28">
+    <section id="learning" className="bg-warm-texture py-14 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Content Side */}
@@ -75,23 +75,23 @@ export function LearningSection() {
             </div>
           </div>
 
-          {/* Dual Photographic Side */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-xl">
+          {/* Dual Photographic Side (2-up even on mobile to keep proportions crisp) */}
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:col-span-6">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-lg sm:rounded-3xl sm:shadow-xl">
               <HostelImage
                 src={HOSTEL_IMAGES.schoolWindmill.src}
                 alt={HOSTEL_IMAGES.schoolWindmill.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 25vw"
+                sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover object-top"
               />
             </div>
-            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-xl sm:mt-10">
+            <div className="relative mt-5 aspect-[3/4] overflow-hidden rounded-2xl shadow-lg sm:mt-10 sm:rounded-3xl sm:shadow-xl">
               <HostelImage
                 src={HOSTEL_IMAGES.schoolHindiModel.src}
                 alt={HOSTEL_IMAGES.schoolHindiModel.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 25vw"
+                sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover object-top"
               />
             </div>

@@ -92,11 +92,11 @@ export function Hero({
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 pt-24 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
         <div ref={contentRef} className="max-w-3xl">
           <div
             data-hero-reveal
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#F5D98A]/45 bg-[#174C3C]/75 px-4 py-1.5 text-xs font-bold tracking-wide text-[#F5D98A] backdrop-blur-md sm:text-sm"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F5D98A]/45 bg-[#174C3C]/80 px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#F5D98A] backdrop-blur-md sm:mb-6 sm:px-4 sm:text-sm"
           >
             <span className="h-2 w-2 rounded-full bg-[#E69A52]" />
             <span>For Children {gradeIndicator} • Gorakhpur</span>
@@ -104,33 +104,33 @@ export function Hero({
 
           <h1
             data-hero-reveal
-            className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="font-display text-[2.15rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
           >
             {heading}
           </h1>
 
           <p
             data-hero-reveal
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-[#FFF9F0]/92 sm:text-xl"
+            className="mt-4 max-w-2xl text-base leading-relaxed text-[#FFF9F0]/92 sm:mt-6 sm:text-xl"
           >
             {description}
           </p>
 
           <p
             data-hero-reveal
-            className="mt-3 text-sm font-medium italic text-[#F5D98A]/95 sm:text-base"
+            className="mt-2.5 text-sm font-medium italic text-[#F5D98A]/95 sm:mt-3 sm:text-base"
           >
             &ldquo;Where children learn, play, grow and feel loved.&rdquo;
           </p>
 
           <div
             data-hero-reveal
-            className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-3.5"
           >
             <button
               type="button"
               onClick={() => scrollTo("our-life")}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#226B50] px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-[#102A43]/30 transition-all hover:bg-[#174C3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D98A]"
+              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#226B50] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#102A43]/30 transition-all active:scale-[0.98] hover:bg-[#174C3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D98A] sm:px-7 sm:text-base"
             >
               <Compass className="h-5 w-5" aria-hidden="true" />
               {primaryCta}
@@ -139,7 +139,7 @@ export function Hero({
             <button
               type="button"
               onClick={() => scrollTo("book-visit")}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E69A52] px-7 py-3.5 text-base font-bold text-[#102A43] shadow-lg shadow-[#102A43]/25 transition-all hover:bg-[#eeaa68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E69A52] px-6 py-3.5 text-sm font-bold text-[#102A43] shadow-lg shadow-[#102A43]/25 transition-all active:scale-[0.98] hover:bg-[#eeaa68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-7 sm:text-base"
             >
               <CalendarHeart className="h-5 w-5" aria-hidden="true" />
               {secondaryCta}
@@ -153,7 +153,7 @@ export function Hero({
         type="button"
         onClick={() => scrollTo("belong")}
         aria-label="Scroll down to discover Gurukul Study Park"
-        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 cursor-pointer flex-col items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-white/80 transition-colors hover:text-[#F5D98A]"
+        className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 cursor-pointer flex-col items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-white/80 transition-colors hover:text-[#F5D98A] sm:bottom-7 sm:gap-1.5 sm:text-xs"
       >
         <span>Scroll</span>
         <span className="flex h-9 w-6 items-start justify-center rounded-full border border-white/40 p-1.5">

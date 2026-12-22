@@ -69,7 +69,7 @@ export function EmotionalIntro({ heading, description }: EmotionalIntroProps) {
     <section
       id="belong"
       ref={containerRef}
-      className="bg-warm-texture py-20 sm:py-28"
+      className="bg-warm-texture py-14 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">

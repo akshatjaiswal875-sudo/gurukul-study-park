@@ -245,7 +245,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
             placeholder="e.g., Rajesh Kumar Verma"
             value={parentName}
             onChange={(e) => setParentName(e.target.value)}
-            className="mt-1.5 w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-sm text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20"
+            className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-base text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20 sm:text-sm"
           />
         </div>
 
@@ -270,7 +270,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
             placeholder="10-digit mobile number"
             value={parentPhone}
             onChange={(e) => setParentPhone(e.target.value)}
-            className="mt-1.5 w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-sm text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20"
+            className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-base text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20 sm:text-sm"
           />
         </div>
 
@@ -292,7 +292,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
             placeholder="Child's name"
             value={studentName}
             onChange={(e) => setStudentName(e.target.value)}
-            className="mt-1.5 w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-sm text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20"
+            className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-base text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20 sm:text-sm"
           />
         </div>
 
@@ -313,7 +313,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
             required
             value={studentClass}
             onChange={(e) => setStudentClass(e.target.value)}
-            className="mt-1.5 w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-sm text-[#263238] focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20"
+            className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-base text-[#263238] focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20 sm:text-sm"
           >
             <option value="">Select class (KG – Class 12)</option>
             {STUDENT_CLASSES.map((cls) => (
@@ -343,7 +343,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
             min={minDate}
             value={visitDate}
             onChange={(e) => setVisitDate(e.target.value)}
-            className="mt-1.5 w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-sm text-[#263238] focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20"
+            className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-base text-[#263238] focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20 sm:text-sm"
           />
         </div>
 
@@ -365,7 +365,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
               required
               value={visitTimeSlot}
               onChange={(e) => setVisitTimeSlot(e.target.value)}
-              className="w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-sm text-[#263238] focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20"
+              className="min-h-[48px] w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-base text-[#263238] focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20 sm:text-sm"
             >
               {timeSlots.length === 0 ? (
                 <option value="">No active visit slots configured</option>
@@ -403,7 +403,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
             placeholder="Share anything you would like us to know ahead of your visit..."
             value={additionalMessage}
             onChange={(e) => setAdditionalMessage(e.target.value)}
-            className="mt-1.5 w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-sm text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20"
+            className="mt-1.5 w-full rounded-2xl border border-[#102A43]/15 bg-[#FFF9F0]/60 px-4 py-3 text-base text-[#263238] placeholder:text-[#667085]/70 focus:border-[#226B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#226B50]/20 sm:text-sm"
           />
         </div>
       </div>
@@ -411,7 +411,7 @@ export function BookingForm({ timeSlots }: BookingFormProps) {
       <button
         type="submit"
         disabled={submitting || timeSlots.length === 0}
-        className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#226B50] px-7 py-4 text-base font-bold text-white shadow-md shadow-[#174C3C]/20 transition-all hover:bg-[#174C3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-7 flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#226B50] px-7 py-4 text-base font-bold text-white shadow-md shadow-[#174C3C]/20 transition-all active:scale-[0.99] hover:bg-[#174C3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? (
           <>

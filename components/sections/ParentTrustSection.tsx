@@ -50,7 +50,7 @@ export function ParentTrustSection() {
   return (
     <section
       id="parent-trust"
-      className="relative overflow-hidden bg-[#174C3C] py-20 text-white sm:py-28"
+      className="relative overflow-hidden bg-[#174C3C] py-14 text-white sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"

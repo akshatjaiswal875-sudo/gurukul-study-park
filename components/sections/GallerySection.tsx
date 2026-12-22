@@ -49,6 +49,7 @@ const LEGACY_CATEGORY_TO_FOLDER: Record<string, GalleryMediaItem["folder"]> = {
 export function GallerySection({ items }: GallerySectionProps) {
   const [selectedFolder, setSelectedFolder] = useState<string>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -203,7 +204,7 @@ export function GallerySection({ items }: GallerySectionProps) {
     <section
       id="gallery"
       ref={sectionRef}
-      className="bg-warm-texture py-20 sm:py-28"
+      className="bg-warm-texture py-14 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -332,17 +333,20 @@ export function GallerySection({ items }: GallerySectionProps) {
           </div>
         </div>
       ) : enableHorizontalPin ? (
-        <div ref={triggerRef} className="mt-10 overflow-hidden">
+        <div ref={triggerRef} className="mt-8 overflow-hidden sm:mt-10">
+          <p className="mb-2.5 flex items-center justify-end gap-1 px-4 text-[11px] font-semibold text-[#667085] lg:hidden">
+            Swipe sideways to browse highlights &rarr;
+          </p>
           <div
             ref={trackRef}
-            className="no-scrollbar flex items-center gap-6 overflow-x-auto px-4 pb-4 sm:px-6 lg:overflow-visible lg:px-12"
+            className="no-scrollbar flex snap-x snap-mandatory items-center gap-4 overflow-x-auto px-4 pb-4 sm:gap-6 sm:px-6 lg:snap-none lg:overflow-visible lg:px-12"
           >
             {visibleItems.map((item, idx) => {
               const sizeClass = ASPECT_CLASSES[idx % ASPECT_CLASSES.length];
               return (
                 <figure
                   key={item.id}
-                  className={`group relative shrink-0 overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-[#102A43]/8 ${sizeClass}`}
+                  className={`group relative shrink-0 snap-center overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-[#102A43]/8 ${sizeClass}`}
                 >
                   <button
                     type="button"
@@ -466,30 +470,53 @@ export function GallerySection({ items }: GallerySectionProps) {
         </div>
       )}
 
-      {/* Lightbox Modal for Uncropped Full Photos & Videos */}
+      {/* Lightbox Modal for Uncropped Full Photos & Videos (Touch-Swipe Enabled) */}
       {activeLightboxItem && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={activeLightboxItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2.5 backdrop-blur-sm sm:p-4"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-[#102A43] text-white shadow-2xl"
+            className="relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[#102A43] text-white shadow-2xl sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartXRef.current;
+              const endX = e.changedTouches[0]?.clientX;
+              touchStartXRef.current = null;
+              if (startX == null || endX == null) return;
+              const delta = endX - startX;
+              if (Math.abs(delta) > 48) {
+                if (delta < 0) {
+                  setLightboxIndex((prev) =>
+                    prev === null ? null : (prev + 1) % visibleItems.length
+                  );
+                } else {
+                  setLightboxIndex((prev) =>
+                    prev === null
+                      ? null
+                      : (prev - 1 + visibleItems.length) % visibleItems.length
+                  );
+                }
+              }
+            }}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#F5D98A]">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3 sm:px-5 sm:py-3.5">
+              <div className="min-w-0">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#F5D98A] sm:text-xs">
                   {activeLightboxItem.folder}
                 </span>
-                <h3 className="font-display text-base font-bold sm:text-lg">
+                <h3 className="truncate font-display text-sm font-bold sm:text-lg">
                   {activeLightboxItem.title}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -500,7 +527,7 @@ export function GallerySection({ items }: GallerySectionProps) {
                     )
                   }
                   aria-label="Previous item"
-                  className="cursor-pointer rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -512,7 +539,7 @@ export function GallerySection({ items }: GallerySectionProps) {
                     )
                   }
                   aria-label="Next item"
-                  className="cursor-pointer rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -520,14 +547,14 @@ export function GallerySection({ items }: GallerySectionProps) {
                   type="button"
                   onClick={() => setLightboxIndex(null)}
                   aria-label="Close gallery preview"
-                  className="cursor-pointer rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            <div className="relative flex min-h-[55vh] flex-1 items-center justify-center bg-black/50 p-3 sm:p-5">
+            <div className="relative flex min-h-[48dvh] flex-1 items-center justify-center bg-black/50 p-2 sm:min-h-[55vh] sm:p-5">
               {activeLightboxItem.mediaType === "video" ? (
                 <video
                   key={activeLightboxItem.id}
@@ -535,10 +562,10 @@ export function GallerySection({ items }: GallerySectionProps) {
                   controls
                   autoPlay
                   playsInline
-                  className="max-h-[72vh] w-full rounded-xl"
+                  className="max-h-[68dvh] w-full rounded-xl"
                 />
               ) : (
-                <div className="relative h-[68vh] w-full">
+                <div className="relative h-[62dvh] w-full sm:h-[68vh]">
                   <HostelImage
                     src={activeLightboxItem.mediaUrl}
                     alt={activeLightboxItem.altText}
