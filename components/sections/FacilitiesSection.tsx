@@ -7,7 +7,7 @@ import { HOSTEL_IMAGES, type HostelImageKey } from "@/lib/images";
 
 export function FacilitiesSection() {
   return (
-    <section id="facilities" className="bg-warm-texture py-20 sm:py-28">
+    <section id="facilities" className="scroll-mt-20 bg-warm-texture py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

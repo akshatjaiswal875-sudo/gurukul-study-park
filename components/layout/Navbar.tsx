@@ -9,26 +9,43 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
-  { label: "Our Life", href: "#our-life" },
-  { label: "Facilities", href: "#facilities" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "#home", id: "home" },
+  { label: "About Us", href: "#about", id: "about" },
+  { label: "Our Life", href: "#our-life", id: "our-life" },
+  { label: "Facilities", href: "#facilities", id: "facilities" },
+  { label: "Gallery", href: "#gallery", id: "gallery" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ] as const;
 
 export function Navbar({ whatsappUrl }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("home");
   const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 48);
+    const updateActiveAndScrolled = () => {
+      const y = window.scrollY;
+      setScrolled(y > 48);
+
+      const probeY = y + 140;
+      let current = "home";
+      for (const item of NAV_LINKS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + y;
+        if (probeY >= top) {
+          current = item.id;
+        }
+      }
+      setActiveId(current);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    updateActiveAndScrolled();
+    window.addEventListener("scroll", updateActiveAndScrolled, {
+      passive: true,
+    });
+    return () => window.removeEventListener("scroll", updateActiveAndScrolled);
   }, []);
 
   useEffect(() => {
@@ -48,6 +65,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
     if (href.startsWith("#")) {
       e.preventDefault();
       setMobileOpen(false);
+      setActiveId(href.slice(1));
       scrollTo(href);
     }
   };
@@ -57,21 +75,21 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
           ? "border-b border-[#102A43]/10 bg-[#FFF9F0]/95 text-[#102A43] shadow-sm backdrop-blur-md"
-          : "bg-gradient-to-b from-[#102A43]/70 via-[#102A43]/35 to-transparent text-white"
+          : "bg-gradient-to-b from-[#102A43]/75 via-[#102A43]/40 to-transparent text-white"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "#home")}
-          className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] rounded-lg"
+          className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52]"
         >
           <span
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
               scrolled || mobileOpen
                 ? "bg-[#174C3C] text-[#F5D98A]"
-                : "bg-white/15 text-[#F5D98A] backdrop-blur-sm border border-white/20"
+                : "border border-white/20 bg-white/15 text-[#F5D98A] backdrop-blur-sm"
             }`}
             aria-hidden="true"
           >
@@ -89,8 +107,8 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
               <path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6" />
             </svg>
           </span>
-          <div className="leading-tight">
-            <span className="block font-display text-base font-bold tracking-tight sm:text-lg">
+          <div className="leading-tight whitespace-nowrap">
+            <span className="block font-display text-sm font-bold tracking-tight sm:text-base xl:text-lg">
               Gurukul Study Park
             </span>
             <span
@@ -106,38 +124,46 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
         {/* Desktop Nav */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 lg:flex xl:gap-1"
         >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] ${
-                scrolled
-                  ? "text-[#102A43]/85 hover:bg-[#174C3C]/8 hover:text-[#174C3C]"
-                  : "text-white/90 hover:bg-white/15 hover:text-white"
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] xl:px-3.5 xl:text-sm ${
+                  scrolled
+                    ? isActive
+                      ? "bg-[#174C3C]/12 text-[#174C3C]"
+                      : "text-[#102A43]/85 hover:bg-[#174C3C]/8 hover:text-[#174C3C]"
+                    : isActive
+                      ? "bg-white/20 text-white"
+                      : "text-white/90 hover:bg-white/15 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
           {whatsappUrl ? (
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] ${
+              className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] xl:px-4 xl:text-sm ${
                 scrolled
                   ? "border border-[#226B50]/30 text-[#174C3C] hover:bg-[#226B50]/8"
                   : "border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
               }`}
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               WhatsApp Us
             </a>
           ) : (
@@ -145,13 +171,13 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
               title="Direct WhatsApp number is being updated"
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] ${
+              className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] xl:px-4 xl:text-sm ${
                 scrolled
                   ? "border border-[#102A43]/15 text-[#667085] hover:bg-[#102A43]/5"
-                  : "border border-white/25 bg-white/10 text-white/85 backdrop-blur-sm hover:bg-white/20"
+                  : "border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm hover:bg-white/20"
               }`}
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               WhatsApp Us
             </a>
           )}
@@ -159,19 +185,19 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
           <a
             href="#book-visit"
             onClick={(e) => handleNavClick(e, "#book-visit")}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#E69A52] px-5 py-2 text-sm font-bold text-[#102A43] shadow-sm transition-all hover:bg-[#ebaa6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D98A]"
+            className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-[#E69A52] px-4 py-2 text-xs font-bold text-[#102A43] shadow-sm transition-all hover:bg-[#ebaa6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D98A] xl:px-5 xl:text-sm"
           >
-            <CalendarHeart className="h-4 w-4" aria-hidden="true" />
+            <CalendarHeart className="h-4 w-4 shrink-0" aria-hidden="true" />
             Book a Visit
           </a>
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <a
             href="#book-visit"
             onClick={(e) => handleNavClick(e, "#book-visit")}
-            className="rounded-full bg-[#E69A52] px-3.5 py-1.5 text-xs font-bold text-[#102A43] shadow-sm sm:text-sm"
+            className="whitespace-nowrap rounded-full bg-[#E69A52] px-3.5 py-1.5 text-xs font-bold text-[#102A43] shadow-sm sm:text-sm"
           >
             Book a Visit
           </a>
@@ -181,7 +207,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] ${
+            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] ${
               scrolled || mobileOpen
                 ? "text-[#102A43] hover:bg-[#102A43]/8"
                 : "text-white hover:bg-white/15"
@@ -198,55 +224,70 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          className="border-t border-[#102A43]/10 bg-[#FFF9F0] px-4 pb-6 pt-3 text-[#102A43] shadow-lg lg:hidden"
-        >
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className="rounded-xl px-3.5 py-2.5 text-base font-semibold text-[#102A43] transition-colors hover:bg-[#174C3C]/8 hover:text-[#174C3C]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-x-0 bottom-0 top-[64px] -z-10 bg-black/30 backdrop-blur-[1px] lg:hidden"
+          />
+          <div
+            id="mobile-navigation-drawer"
+            className="border-t border-[#102A43]/10 bg-[#FFF9F0] px-4 pb-6 pt-3 text-[#102A43] shadow-lg lg:hidden"
+          >
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+              {NAV_LINKS.map((item) => {
+                const isActive = activeId === item.id;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`rounded-xl px-3.5 py-2.5 text-base font-semibold transition-colors ${
+                      isActive
+                        ? "bg-[#174C3C]/12 text-[#174C3C]"
+                        : "text-[#102A43] hover:bg-[#174C3C]/8 hover:text-[#174C3C]"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
 
-          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <a
-              href="#book-visit"
-              onClick={(e) => handleNavClick(e, "#book-visit")}
-              className="flex items-center justify-center gap-2 rounded-full bg-[#226B50] px-5 py-3 text-sm font-bold text-white shadow-sm"
-            >
-              <CalendarHeart className="h-4 w-4" aria-hidden="true" />
-              Book a Visit
-            </a>
-            {whatsappUrl ? (
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-full border border-[#226B50]/30 bg-white px-5 py-3 text-sm font-bold text-[#174C3C]"
+                href="#book-visit"
+                onClick={(e) => handleNavClick(e, "#book-visit")}
+                className="flex items-center justify-center gap-2 rounded-full bg-[#226B50] px-5 py-3 text-sm font-bold text-white shadow-sm"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp Us
+                <CalendarHeart className="h-4 w-4" aria-hidden="true" />
+                Book a Visit
               </a>
-            ) : (
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, "#contact")}
-                className="flex items-center justify-center gap-2 rounded-full border border-[#102A43]/20 bg-white px-5 py-3 text-sm font-semibold text-[#667085]"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Contact Details
-              </a>
-            )}
+              {whatsappUrl ? (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-2 rounded-full border border-[#226B50]/30 bg-white px-5 py-3 text-sm font-bold text-[#174C3C]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp Us
+                </a>
+              ) : (
+                <a
+                  href="#contact"
+                  onClick={(e) => handleNavClick(e, "#contact")}
+                  className="flex items-center justify-center gap-2 rounded-full border border-[#102A43]/20 bg-white px-5 py-3 text-sm font-semibold text-[#667085]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Contact Details
+                </a>
+              )}
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

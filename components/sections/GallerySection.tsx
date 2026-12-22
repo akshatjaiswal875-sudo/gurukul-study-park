@@ -89,7 +89,7 @@ export function GallerySection({ items }: GallerySectionProps) {
     <section
       id="gallery"
       ref={sectionRef}
-      className="bg-warm-texture py-20 sm:py-28"
+      className="scroll-mt-20 bg-warm-texture py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

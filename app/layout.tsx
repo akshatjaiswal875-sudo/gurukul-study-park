@@ -69,9 +69,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${nunitoSans.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${nunitoSans.variable} antialiased`}
     >
-      <body className="min-h-full bg-[#FFF9F0] text-[#263238] selection:bg-[#226B50] selection:text-white">
+      <body className="min-h-screen bg-[#FFF9F0] text-[#263238] selection:bg-[#226B50] selection:text-white">
         {children}
       </body>
     </html>
