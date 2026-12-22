@@ -1,69 +1,172 @@
-import Image from "next/image";
+import React, { Suspense } from "react";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ActivitiesSection } from "@/components/sections/ActivitiesSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { EmotionalIntro } from "@/components/sections/EmotionalIntro";
+import { FacilitiesSection } from "@/components/sections/FacilitiesSection";
+import { FoodSection } from "@/components/sections/FoodSection";
+import { GallerySection } from "@/components/sections/GallerySection";
+import { Hero } from "@/components/sections/Hero";
+import { LearningSection } from "@/components/sections/LearningSection";
+import { ParentTrustSection } from "@/components/sections/ParentTrustSection";
+import { Scrollytelling } from "@/components/sections/Scrollytelling";
+import { VisitBookingSection } from "@/components/sections/VisitBookingSection";
+import { HOSTEL_INFO } from "@/lib/constants/hostel";
+import {
+  getActiveTimeSlots,
+  getPublicContentMap,
+  getPublicGalleryImages,
+} from "@/lib/db/queries";
+import {
+  DEFAULT_WHATSAPP_ENQUIRY_MESSAGE,
+  buildWhatsAppUrl,
+  getConfiguredWhatsAppNumber,
+} from "@/lib/whatsapp";
 
-export default function Home() {
+function buildStructuredData() {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    "http://localhost:3000";
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Hostel",
+    name: HOSTEL_INFO.name,
+    description:
+      "A caring student residential hostel in Gorakhpur for children from KG to Class 12, offering a family-like environment, study facilities, healthy food, activities, and responsible supervision.",
+    url: siteUrl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "A/248, Sainik Kunj, Nanda Nagar (Kunraghat)",
+      addressLocality: "Gorakhpur",
+      addressRegion: "Uttar Pradesh",
+      postalCode: "273008",
+      addressCountry: "IN",
+    },
+  };
+}
+
+async function HomePageContent() {
+  const [contentMap, galleryItems, timeSlots] = await Promise.all([
+    getPublicContentMap(),
+    getPublicGalleryImages(),
+    getActiveTimeSlots(),
+  ]);
+
+  const whatsappNumber = getConfiguredWhatsAppNumber();
+  const whatsappUrl = whatsappNumber
+    ? buildWhatsAppUrl(whatsappNumber, DEFAULT_WHATSAPP_ENQUIRY_MESSAGE)
+    : null;
+
+  const heroSection = contentMap.hero;
+  const introSection = contentMap.emotional_intro;
+  const aboutSection = contentMap.about;
+  const bookingSection = contentMap.visit_booking;
+
+  const heroContent = (heroSection?.content ?? {}) as Record<string, string>;
+  const aboutContent = (aboutSection?.content ?? {}) as Record<string, string>;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <SmoothScrollProvider>
+      <Navbar whatsappUrl={whatsappUrl} />
+
+      <main>
+        <Hero
+          heading={
+            heroSection?.heading ?? "More Than A Hostel. A Second Home."
+          }
+          description={
+            heroSection?.description ??
+            "A place where little dreams grow, friendships bloom and every child feels cared for."
+          }
+          gradeIndicator={heroContent.gradeIndicator ?? "KG – Class 12"}
+          primaryCta={heroContent.primaryCta ?? "Explore Our Home"}
+          secondaryCta={heroContent.secondaryCta ?? "Book a Hostel Visit"}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <EmotionalIntro
+          heading={
+            introSection?.heading ?? "Every Child Deserves A Place To Belong."
+          }
+          description={
+            introSection?.description ??
+            "At Gurukul Study Park, we believe that childhood is about more than education. It is about care, happiness, friendship, discipline and discovering one's potential."
+          }
+        />
+
+        <AboutSection
+          heading={
+            aboutSection?.heading ?? "Welcome To The Gurukul Family."
+          }
+          description={
+            aboutSection?.description ??
+            "Gurukul Study Park is a student residential hostel in Gorakhpur for children from Kindergarten (KG) through Class 12. We nurture a family-like atmosphere with mother-like warden care, a peaceful study environment, healthy daily routines, and meaningful friendships."
+          }
+          quote={
+            aboutContent.quote ??
+            "Here, every child is more than a resident. Every child is family."
+          }
+        />
+
+        <Scrollytelling />
+
+        <FacilitiesSection />
+
+        <FoodSection />
+
+        <LearningSection />
+
+        <ActivitiesSection />
+
+        <GallerySection items={galleryItems} />
+
+        <ParentTrustSection />
+
+        <VisitBookingSection
+          heading={
+            bookingSection?.heading ??
+            "Come Visit Us. Experience The Gurukul Family."
+          }
+          description={
+            bookingSection?.description ??
+            "Pictures can show you our home, but visiting us will help you experience the warmth of Gurukul Study Park."
+          }
+          timeSlots={timeSlots}
+        />
+
+        <ContactSection whatsappUrl={whatsappUrl} />
       </main>
-    </div>
+
+      <Footer whatsappUrl={whatsappUrl} />
+      <WhatsAppButton whatsappUrl={whatsappUrl} />
+    </SmoothScrollProvider>
+  );
+}
+
+export default function HomePage() {
+  const structuredData = buildStructuredData();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FFF9F0] text-[#102A43]">
+            <p className="font-display text-lg font-bold">
+              Loading Gurukul Study Park...
+            </p>
+          </div>
+        }
+      >
+        <HomePageContent />
+      </Suspense>
+    </>
   );
 }

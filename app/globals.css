@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-navy: #102a43;
+  --color-forest: #174c3c;
+  --color-primary: #226b50;
+  --color-cream: #fff9f0;
+  --color-soft-yellow: #f5d98a;
+  --color-white: #ffffff;
+  --color-text: #263238;
+  --color-muted: #667085;
+  --color-accent: #e69a52;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-text);
+  --color-navy: var(--color-navy);
+  --color-forest: var(--color-forest);
+  --color-primary: var(--color-primary);
+  --color-cream: var(--color-cream);
+  --color-soft-yellow: var(--color-soft-yellow);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle warm organic paper background texture */
+.bg-warm-texture {
+  background-color: #fff9f0;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(245, 217, 138, 0.22) 0px, transparent 55%),
+    radial-gradient(at 85% 80%, rgba(34, 107, 80, 0.08) 0px, transparent 50%);
+}
+
+/* Custom subtle scrollbars for horizontal category view on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
