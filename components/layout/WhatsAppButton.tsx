@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
 interface WhatsAppButtonProps {
   whatsappUrl: string | null;
@@ -9,6 +10,7 @@ interface WhatsAppButtonProps {
 
 export function WhatsAppButton({ whatsappUrl }: WhatsAppButtonProps) {
   const [showUnavailableNote, setShowUnavailableNote] = useState(false);
+  const { scrollTo } = useSmoothScroll();
 
   if (whatsappUrl) {
     return (
@@ -36,13 +38,16 @@ export function WhatsAppButton({ whatsappUrl }: WhatsAppButtonProps) {
             <p className="leading-relaxed">
               Direct WhatsApp contact details are currently being updated. You
               can{" "}
-              <a
-                href="#book-visit"
-                onClick={() => setShowUnavailableNote(false)}
-                className="font-bold text-[#226B50] underline"
+              <button
+                type="button"
+                onClick={() => {
+                  setShowUnavailableNote(false);
+                  scrollTo("book-visit");
+                }}
+                className="cursor-pointer font-bold text-[#226B50] underline"
               >
                 book a hostel visit
-              </a>{" "}
+              </button>{" "}
               anytime.
             </p>
             <button
@@ -61,7 +66,7 @@ export function WhatsAppButton({ whatsappUrl }: WhatsAppButtonProps) {
         type="button"
         onClick={() => setShowUnavailableNote((prev) => !prev)}
         aria-label="WhatsApp contact details status"
-        className="flex items-center gap-2 rounded-full border border-[#102A43]/15 bg-white/95 px-4 py-3 text-[#102A43] shadow-lg backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52]"
+        className="flex cursor-pointer items-center gap-2 rounded-full border border-[#102A43]/15 bg-white/95 px-4 py-3 text-[#102A43] shadow-lg backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52]"
       >
         <MessageCircle
           className="h-5 w-5 text-[#226B50]"

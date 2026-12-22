@@ -74,7 +74,7 @@ export function ActivitiesSection() {
                 alt={card.image.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
               <div
                 aria-hidden="true"

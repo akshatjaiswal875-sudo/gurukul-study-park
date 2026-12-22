@@ -9,12 +9,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home", id: "home" },
-  { label: "About Us", href: "#about", id: "about" },
-  { label: "Our Life", href: "#our-life", id: "our-life" },
-  { label: "Facilities", href: "#facilities", id: "facilities" },
-  { label: "Gallery", href: "#gallery", id: "gallery" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Home", id: "home" },
+  { label: "About Us", id: "about" },
+  { label: "Our Life", id: "our-life" },
+  { label: "Facilities", id: "facilities" },
+  { label: "Gallery", id: "gallery" },
+  { label: "Contact", id: "contact" },
 ] as const;
 
 export function Navbar({ whatsappUrl }: NavbarProps) {
@@ -58,16 +58,10 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    if (href.startsWith("#")) {
-      e.preventDefault();
-      setMobileOpen(false);
-      setActiveId(href.slice(1));
-      scrollTo(href);
-    }
+  const navigateToSection = (sectionId: string) => {
+    setMobileOpen(false);
+    setActiveId(sectionId);
+    scrollTo(sectionId);
   };
 
   return (
@@ -80,10 +74,10 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, "#home")}
-          className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52]"
+        <button
+          type="button"
+          onClick={() => navigateToSection("home")}
+          className="group flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52]"
         >
           <span
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
@@ -107,7 +101,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
               <path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6" />
             </svg>
           </span>
-          <div className="leading-tight whitespace-nowrap">
+          <div className="whitespace-nowrap leading-tight">
             <span className="block font-display text-sm font-bold tracking-tight sm:text-base xl:text-lg">
               Gurukul Study Park
             </span>
@@ -119,7 +113,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
               A Home Away From Home
             </span>
           </div>
-        </a>
+        </button>
 
         {/* Desktop Nav */}
         <nav
@@ -129,12 +123,12 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
           {NAV_LINKS.map((item) => {
             const isActive = activeId === item.id;
             return (
-              <a
-                key={item.href}
-                href={item.href}
+              <button
+                key={item.id}
+                type="button"
                 aria-current={isActive ? "page" : undefined}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] xl:px-3.5 xl:text-sm ${
+                onClick={() => navigateToSection(item.id)}
+                className={`cursor-pointer whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] xl:px-3.5 xl:text-sm ${
                   scrolled
                     ? isActive
                       ? "bg-[#174C3C]/12 text-[#174C3C]"
@@ -145,7 +139,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
                 }`}
               >
                 {item.label}
-              </a>
+              </button>
             );
           })}
         </nav>
@@ -167,11 +161,11 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
               WhatsApp Us
             </a>
           ) : (
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
+            <button
+              type="button"
+              onClick={() => navigateToSection("contact")}
               title="Direct WhatsApp number is being updated"
-              className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] xl:px-4 xl:text-sm ${
+              className={`inline-flex cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] xl:px-4 xl:text-sm ${
                 scrolled
                   ? "border border-[#102A43]/15 text-[#667085] hover:bg-[#102A43]/5"
                   : "border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm hover:bg-white/20"
@@ -179,28 +173,28 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               WhatsApp Us
-            </a>
+            </button>
           )}
 
-          <a
-            href="#book-visit"
-            onClick={(e) => handleNavClick(e, "#book-visit")}
-            className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-[#E69A52] px-4 py-2 text-xs font-bold text-[#102A43] shadow-sm transition-all hover:bg-[#ebaa6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D98A] xl:px-5 xl:text-sm"
+          <button
+            type="button"
+            onClick={() => navigateToSection("book-visit")}
+            className="inline-flex cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full bg-[#E69A52] px-4 py-2 text-xs font-bold text-[#102A43] shadow-sm transition-all hover:bg-[#ebaa6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D98A] xl:px-5 xl:text-sm"
           >
             <CalendarHeart className="h-4 w-4 shrink-0" aria-hidden="true" />
             Book a Visit
-          </a>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
-          <a
-            href="#book-visit"
-            onClick={(e) => handleNavClick(e, "#book-visit")}
-            className="whitespace-nowrap rounded-full bg-[#E69A52] px-3.5 py-1.5 text-xs font-bold text-[#102A43] shadow-sm sm:text-sm"
+          <button
+            type="button"
+            onClick={() => navigateToSection("book-visit")}
+            className="cursor-pointer whitespace-nowrap rounded-full bg-[#E69A52] px-3.5 py-1.5 text-xs font-bold text-[#102A43] shadow-sm sm:text-sm"
           >
             Book a Visit
-          </a>
+          </button>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -238,32 +232,32 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
               {NAV_LINKS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
-                  <a
-                    key={item.href}
-                    href={item.href}
+                  <button
+                    key={item.id}
+                    type="button"
                     aria-current={isActive ? "page" : undefined}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`rounded-xl px-3.5 py-2.5 text-base font-semibold transition-colors ${
+                    onClick={() => navigateToSection(item.id)}
+                    className={`cursor-pointer rounded-xl px-3.5 py-2.5 text-left text-base font-semibold transition-colors ${
                       isActive
                         ? "bg-[#174C3C]/12 text-[#174C3C]"
                         : "text-[#102A43] hover:bg-[#174C3C]/8 hover:text-[#174C3C]"
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </button>
                 );
               })}
             </nav>
 
             <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <a
-                href="#book-visit"
-                onClick={(e) => handleNavClick(e, "#book-visit")}
-                className="flex items-center justify-center gap-2 rounded-full bg-[#226B50] px-5 py-3 text-sm font-bold text-white shadow-sm"
+              <button
+                type="button"
+                onClick={() => navigateToSection("book-visit")}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#226B50] px-5 py-3 text-sm font-bold text-white shadow-sm"
               >
                 <CalendarHeart className="h-4 w-4" aria-hidden="true" />
                 Book a Visit
-              </a>
+              </button>
               {whatsappUrl ? (
                 <a
                   href={whatsappUrl}
@@ -276,14 +270,14 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
                   WhatsApp Us
                 </a>
               ) : (
-                <a
-                  href="#contact"
-                  onClick={(e) => handleNavClick(e, "#contact")}
-                  className="flex items-center justify-center gap-2 rounded-full border border-[#102A43]/20 bg-white px-5 py-3 text-sm font-semibold text-[#667085]"
+                <button
+                  type="button"
+                  onClick={() => navigateToSection("contact")}
+                  className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[#102A43]/20 bg-white px-5 py-3 text-sm font-semibold text-[#667085]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Contact Details
-                </a>
+                </button>
               )}
             </div>
           </div>

@@ -102,9 +102,8 @@ export function GallerySection({ items }: GallerySectionProps) {
             </h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-[#667085] sm:text-sm">
-            Representative placeholder photography is shown below until
-            authentic Gurukul Study Park photographs are uploaded by the hostel
-            team.
+            Moments from Gurukul Study Park — from school science projects and
+            birthday celebrations to educational trips and daily hostel life.
           </p>
         </div>
 
@@ -161,7 +160,7 @@ export function GallerySection({ items }: GallerySectionProps) {
                     alt={item.altText}
                     fill
                     sizes="(max-width: 640px) 85vw, 500px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   <div
                     aria-hidden="true"
@@ -193,7 +192,7 @@ export function GallerySection({ items }: GallerySectionProps) {
                   alt={item.altText}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
                   aria-hidden="true"

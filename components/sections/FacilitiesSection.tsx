@@ -45,7 +45,7 @@ export function FacilitiesSection() {
                     alt={imgAsset.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/45 via-transparent to-transparent" />
                   <span className="absolute left-3.5 top-3.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-[#174C3C] backdrop-blur-sm">

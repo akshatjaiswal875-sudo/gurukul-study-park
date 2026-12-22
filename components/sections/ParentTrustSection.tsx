@@ -77,17 +77,14 @@ export function ParentTrustSection() {
             </p>
 
             <div className="mt-8">
-              <a
-                href="#book-visit"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("#book-visit");
-                }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E69A52] px-7 py-3.5 text-base font-bold text-[#102A43] shadow-lg transition-all hover:bg-[#efad6e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              <button
+                type="button"
+                onClick={() => scrollTo("book-visit")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#E69A52] px-7 py-3.5 text-base font-bold text-[#102A43] shadow-lg transition-all hover:bg-[#efad6e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <CalendarHeart className="h-5 w-5" aria-hidden="true" />
                 Enquire &amp; Book a Visit
-              </a>
+              </button>
             </div>
           </div>
 

@@ -28,7 +28,7 @@ export function useSmoothScroll() {
   return useContext(SmoothScrollContext);
 }
 
-const ZERO_OFFSET_TARGETS = new Set(["#home", "#our-life"]);
+const ZERO_OFFSET_TARGETS = new Set(["home", "our-life"]);
 
 export function SmoothScrollProvider({
   children,
@@ -56,9 +56,6 @@ export function SmoothScrollProvider({
       smoothWheel: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.2,
-      anchors: {
-        offset: -80,
-      },
       stopInertiaOnNavigate: true,
       autoResize: true,
     });
@@ -80,7 +77,6 @@ export function SmoothScrollProvider({
     };
     window.addEventListener("resize", handleResize);
 
-    // Refresh ScrollTrigger once initial layout and fonts settle
     const refreshTimer = window.setTimeout(() => {
       instance.resize();
       ScrollTrigger.refresh();
@@ -98,11 +94,11 @@ export function SmoothScrollProvider({
 
   const scrollTo = useCallback(
     (target: string | HTMLElement) => {
-      const isStringTarget = typeof target === "string";
-      const offset =
-        isStringTarget && ZERO_OFFSET_TARGETS.has(target) ? 0 : -80;
+      const cleanId =
+        typeof target === "string" ? target.replace(/^#/, "") : null;
+      const offset = cleanId && ZERO_OFFSET_TARGETS.has(cleanId) ? 0 : -80;
 
-      if (isStringTarget && target === "#home") {
+      if (cleanId === "home") {
         if (lenisRef.current && !reducedMotion) {
           lenisRef.current.scrollTo(0, { duration: 0.9 });
         } else {
@@ -111,13 +107,12 @@ export function SmoothScrollProvider({
             behavior: reducedMotion ? "auto" : "smooth",
           });
         }
-        window.history.replaceState(null, "", "#home");
         return;
       }
 
-      const element = isStringTarget
-        ? document.getElementById(target.replace(/^#/, ""))
-        : target;
+      const element = cleanId
+        ? document.getElementById(cleanId)
+        : (target as HTMLElement);
 
       if (!element) return;
 
@@ -130,10 +125,6 @@ export function SmoothScrollProvider({
           top: Math.max(0, top),
           behavior: reducedMotion ? "auto" : "smooth",
         });
-      }
-
-      if (isStringTarget && target.startsWith("#")) {
-        window.history.replaceState(null, "", target);
       }
     },
     [reducedMotion]

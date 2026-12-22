@@ -79,20 +79,20 @@ export function LearningSection() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
             <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-xl">
               <HostelImage
-                src={HOSTEL_IMAGES.storyLearn.src}
-                alt={HOSTEL_IMAGES.storyLearn.alt}
+                src={HOSTEL_IMAGES.schoolWindmill.src}
+                alt={HOSTEL_IMAGES.schoolWindmill.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 25vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
             <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-xl sm:mt-10">
               <HostelImage
-                src={HOSTEL_IMAGES.childrenStudying.src}
-                alt={HOSTEL_IMAGES.childrenStudying.alt}
+                src={HOSTEL_IMAGES.storyLearn.src}
+                alt={HOSTEL_IMAGES.storyLearn.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 25vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
           </div>

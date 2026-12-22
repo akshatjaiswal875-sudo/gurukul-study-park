@@ -97,7 +97,7 @@ export function EmotionalIntro({ heading, description }: EmotionalIntroProps) {
                   alt={pillar.image.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#102A43]/65 to-transparent" />
                 <span className="absolute bottom-3.5 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#174C3C] backdrop-blur-sm">

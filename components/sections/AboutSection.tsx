@@ -51,7 +51,7 @@ export function AboutSection({
                 alt={HOSTEL_IMAGES.aboutBuilding.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
 
@@ -63,7 +63,7 @@ export function AboutSection({
                   alt={HOSTEL_IMAGES.aboutLiving.alt}
                   fill
                   sizes="(max-width: 640px) 50vw, 240px"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-white shadow-lg sm:absolute sm:-bottom-10 sm:right-4 sm:w-56 lg:w-60">
@@ -72,7 +72,7 @@ export function AboutSection({
                   alt={HOSTEL_IMAGES.aboutWarden.alt}
                   fill
                   sizes="(max-width: 640px) 50vw, 260px"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
             </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import { MapPin, MessageCircle, Navigation, CalendarHeart } from "lucide-react";
 import { HOSTEL_INFO, getGoogleMapsDirectionsUrl } from "@/lib/constants/hostel";
+import { SectionScrollButton } from "@/components/ui/SectionScrollButton";
 import { CurrentYear } from "./CurrentYear";
 
 interface FooterProps {
@@ -60,29 +61,44 @@ export function Footer({ whatsappUrl }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               <li>
-                <a href="#home" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="home"
+                  className="transition hover:text-white"
+                >
                   Home
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#about" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="about"
+                  className="transition hover:text-white"
+                >
                   About Us
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#our-life" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="our-life"
+                  className="transition hover:text-white"
+                >
                   Daily Life at Gurukul
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#gallery" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="gallery"
+                  className="transition hover:text-white"
+                >
                   Photo Gallery
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#book-visit" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="book-visit"
+                  className="transition hover:text-white"
+                >
                   Book a Hostel Visit
-                </a>
+                </SectionScrollButton>
               </li>
             </ul>
           </div>
@@ -94,29 +110,44 @@ export function Footer({ whatsappUrl }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               <li>
-                <a href="#facilities" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="facilities"
+                  className="transition hover:text-white"
+                >
                   Comfortable Living Spaces
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#learning" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="learning"
+                  className="transition hover:text-white"
+                >
                   Study &amp; Mentoring
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#healthy-food" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="healthy-food"
+                  className="transition hover:text-white"
+                >
                   Healthy &amp; Hygienic Food
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#activities" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="activities"
+                  className="transition hover:text-white"
+                >
                   Sports &amp; Childhood Joy
-                </a>
+                </SectionScrollButton>
               </li>
               <li>
-                <a href="#parent-trust" className="transition hover:text-white">
+                <SectionScrollButton
+                  targetSection="parent-trust"
+                  className="transition hover:text-white"
+                >
                   Parent Partnership &amp; Care
-                </a>
+                </SectionScrollButton>
               </li>
             </ul>
           </div>
@@ -172,13 +203,13 @@ export function Footer({ whatsappUrl }: FooterProps) {
                   WhatsApp
                 </a>
               ) : (
-                <a
-                  href="#book-visit"
+                <SectionScrollButton
+                  targetSection="book-visit"
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#E69A52] px-4 py-2 text-xs font-bold text-[#102A43] transition hover:bg-[#ebaa6a]"
                 >
                   <CalendarHeart className="h-3.5 w-3.5" aria-hidden="true" />
                   Book Visit
-                </a>
+                </SectionScrollButton>
               )}
             </div>
           </div>

@@ -7,6 +7,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { HOSTEL_INFO, getGoogleMapsDirectionsUrl } from "@/lib/constants/hostel";
+import { SectionScrollButton } from "@/components/ui/SectionScrollButton";
 
 interface ContactSectionProps {
   whatsappUrl: string | null;
@@ -105,13 +106,13 @@ export function ContactSection({ whatsappUrl }: ContactSectionProps) {
                 </span>
               )}
 
-              <a
-                href="#book-visit"
+              <SectionScrollButton
+                targetSection="book-visit"
                 className="inline-flex items-center gap-2 rounded-full bg-[#E69A52] px-6 py-3 text-sm font-bold text-[#102A43] shadow-sm transition hover:bg-[#eeaa68]"
               >
                 <CalendarHeart className="h-4 w-4" aria-hidden="true" />
                 Book a Visit
-              </a>
+              </SectionScrollButton>
             </div>
           </div>
 

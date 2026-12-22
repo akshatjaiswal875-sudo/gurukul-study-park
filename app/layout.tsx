@@ -45,10 +45,10 @@ export const metadata: Metadata = {
       "A caring student residential hostel in Gorakhpur for children from KG to Class 12 — where children learn, play, grow and feel loved.",
     images: [
       {
-        url: "/images/hero/hero-campus.jpg",
-        width: 1344,
-        height: 756,
-        alt: "Gurukul Study Park residential hostel campus in Gorakhpur",
+        url: "/images/real/hero-campus-group.jpg",
+        width: 1280,
+        height: 960,
+        alt: "Gurukul Study Park students and caretakers in Gorakhpur",
       },
     ],
   },
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: "Gurukul Study Park | A Home Away From Home | Gorakhpur",
     description:
       "A caring student residential hostel in Gorakhpur for children from KG to Class 12.",
-    images: ["/images/hero/hero-campus.jpg"],
+    images: ["/images/real/hero-campus-group.jpg"],
   },
 };
 
