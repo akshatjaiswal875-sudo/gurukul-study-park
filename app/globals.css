@@ -29,6 +29,8 @@
 
 html {
   scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -37,6 +39,7 @@ body {
   font-family: var(--font-sans);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -55,13 +58,28 @@ h4,
     radial-gradient(at 85% 80%, rgba(34, 107, 80, 0.08) 0px, transparent 50%);
 }
 
-/* Custom subtle scrollbars for horizontal category view on mobile */
+/* Hide scrollbars while preserving touch scrolling for mobile carousels. */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (max-width: 639px) {
+  body {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  main section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
