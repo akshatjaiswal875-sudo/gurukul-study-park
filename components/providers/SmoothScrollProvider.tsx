@@ -46,7 +46,6 @@ export function findVisibleSectionElement(id: string): HTMLElement | null {
   );
   if (matches.length === 0) return null;
 
-  // Next.js Suspense / Activity pre-rendering can leave a [hidden] subtree ahead of the live DOM.
   const visibleMatches = matches.filter((el) => !el.closest("[hidden]"));
   const candidates = visibleMatches.length > 0 ? visibleMatches : matches;
 
@@ -76,7 +75,10 @@ export function SmoothScrollProvider({
     const updatePreference = () => setReducedMotion(mediaQuery.matches);
     mediaQuery.addEventListener("change", updatePreference);
 
-    if (mediaQuery.matches) {
+    // Phones use native scrolling for lower input latency, less work and better
+    // browser-native touch momentum. Lenis remains enabled for tablet/desktop.
+    const isPhoneViewport = window.matchMedia("(max-width: 767px)").matches;
+    if (mediaQuery.matches || isPhoneViewport) {
       queueMicrotask(updatePreference);
       return () => {
         mediaQuery.removeEventListener("change", updatePreference);
@@ -84,7 +86,7 @@ export function SmoothScrollProvider({
     }
 
     const instance = new Lenis({
-      duration: 0.9,
+      duration: 0.85,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
@@ -101,7 +103,6 @@ export function SmoothScrollProvider({
 
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
-
     lenisRef.current = instance;
 
     let lastWidth = window.innerWidth;
@@ -112,9 +113,8 @@ export function SmoothScrollProvider({
         ScrollTrigger.refresh();
       }
     };
-    const handleScrollTriggerRefresh = () => {
-      instance.resize();
-    };
+    const handleScrollTriggerRefresh = () => instance.resize();
+
     window.addEventListener("resize", handleResize);
     ScrollTrigger.addEventListener("refresh", handleScrollTriggerRefresh);
 
@@ -183,7 +183,6 @@ export function SmoothScrollProvider({
             duration: 0.85,
             force: true,
           });
-          // Ensure navigation still completes cleanly if Lenis RAF/ticker is paused.
           window.setTimeout(() => {
             if (
               Math.abs(window.scrollY - startY) < 2 &&
