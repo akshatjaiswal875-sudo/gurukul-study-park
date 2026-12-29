@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
@@ -113,17 +114,11 @@ async function HomePageContent() {
         />
 
         <Scrollytelling />
-
         <FacilitiesSection />
-
         <FoodSection />
-
         <LearningSection />
-
         <ActivitiesSection />
-
         <GallerySection items={galleryItems} />
-
         <ParentTrustSection />
 
         <VisitBookingSection
@@ -143,6 +138,7 @@ async function HomePageContent() {
 
       <Footer whatsappUrl={whatsappUrl} />
       <WhatsAppButton whatsappUrl={whatsappUrl} />
+      <MobileActionBar whatsappUrl={whatsappUrl} />
     </SmoothScrollProvider>
   );
 }
@@ -158,7 +154,7 @@ export default function HomePage() {
       />
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#FFF9F0] text-[#102A43]">
+          <div className="flex min-h-screen items-center justify-center bg-[#FFF9F0] px-5 text-center text-[#102A43]">
             <p className="font-display text-lg font-bold">
               Loading Gurukul Study Park...
             </p>
