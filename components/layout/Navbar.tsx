@@ -195,7 +195,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
           <button
             type="button"
             onClick={() => navigateToSection("book-visit")}
-            className="cursor-pointer whitespace-nowrap rounded-full bg-[#E69A52] px-3.5 py-1.5 text-xs font-bold text-[#102A43] shadow-sm sm:text-sm"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#E69A52] px-3.5 py-2 text-xs font-bold text-[#102A43] shadow-sm sm:text-sm"
           >
             Book a Visit
           </button>
@@ -205,7 +205,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] ${
+            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E69A52] ${
               scrolled || mobileOpen
                 ? "text-[#102A43] hover:bg-[#102A43]/8"
                 : "text-white hover:bg-white/15"
@@ -241,7 +241,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
                     type="button"
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => navigateToSection(item.id)}
-                    className={`cursor-pointer rounded-xl px-3.5 py-2.5 text-left text-base font-semibold transition-colors ${
+                    className={`min-h-12 cursor-pointer rounded-xl px-3.5 py-3 text-left text-base font-semibold transition-colors ${
                       isActive
                         ? "bg-[#174C3C]/12 text-[#174C3C]"
                         : "text-[#102A43] hover:bg-[#174C3C]/8 hover:text-[#174C3C]"
